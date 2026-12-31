@@ -918,3 +918,84 @@ button, input {
     font-size: 20px;
   }
 }
+
+/* ATHAK ONE PREMIUM COURSE CARDS */
+
+.courses {
+  width: 100%;
+}
+
+.courses h2 {
+  font-size: 23px;
+  margin-bottom: 22px;
+  color: #21172e;
+}
+
+.course-grid {
+  gap: 15px;
+}
+
+.course-card {
+  min-height: 175px;
+  padding: 22px 17px;
+  border-radius: 19px;
+  border: 1px solid rgba(105, 39, 199, .09);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .25s ease;
+}
+
+.course-card:nth-child(1) {
+  background: linear-gradient(145deg, #f8f1ff, #eee1ff);
+}
+
+.course-card:nth-child(2) {
+  background: linear-gradient(145deg, #f1f7ff, #e3efff);
+}
+
+.course-card:nth-child(3) {
+  background: linear-gradient(145deg, #effbf5, #dcf5e8);
+}
+
+.course-card:nth-child(4) {
+  background: linear-gradient(145deg, #fff8ed, #ffedda);
+}
+
+.course-card h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 21px;
+  color: #35204d;
+}
+
+.course-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #6d6478;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(75, 35, 120, .10);
+}
+
+@media (max-width: 700px) {
+  .courses h2 {
+    font-size: 19px;
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .course-card {
+    min-height: 145px;
+    padding: 17px 13px;
+    border-radius: 16px;
+  }
+
+  .course-card h3 {
+    font-size: 18px;
+  }
+}
