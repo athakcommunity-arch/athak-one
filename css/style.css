@@ -1418,3 +1418,47 @@ button, input {
   line-height: 1.6;
   margin: 0;
 }
+/* ATHAK ONE TOOLS CARD LAYOUT FIX */
+
+.tools-section {
+  background: #f8f6ff !important;
+  padding: 35px 16px !important;
+  border-radius: 22px !important;
+}
+
+.tools-section .tools-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+
+.tools-section .tool-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  border: 1px solid #e5dcff !important;
+  border-radius: 16px !important;
+  padding: 20px 12px !important;
+  min-height: 150px !important;
+  box-shadow: 0 5px 18px rgba(70, 40, 120, 0.08) !important;
+}
+
+.tools-section .tool-card h3 {
+  font-size: 15px !important;
+  color: #6841c6 !important;
+  margin-bottom: 10px !important;
+}
+
+.tools-section .tool-card p {
+  font-size: 12px !important;
+  color: #625b73 !important;
+  line-height: 1.6 !important;
+}
+
+@media (max-width: 360px) {
+  .tools-section .tools-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
