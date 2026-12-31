@@ -1130,3 +1130,46 @@ button, input {
   }
 
 }
+
+/* ATHAK ONE MOBILE RESOURCES */
+
+@media (max-width: 700px) {
+
+  .resources {
+    width: 100%;
+    margin-top: 15px;
+    padding-bottom: 20px;
+  }
+
+  .resources h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .resource-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 9px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .resource-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .resource-tabs button {
+    flex-shrink: 0;
+    padding: 10px 17px;
+    font-size: 12px;
+  }
+
+  .resource-list {
+    min-height: 150px;
+    border-radius: 17px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+}
