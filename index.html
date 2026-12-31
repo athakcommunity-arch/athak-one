@@ -393,5 +393,32 @@
 
 </footer>
 
+<script>
+function toggleMoreMenu() {
+  const menu = document.getElementById("moreDropdown");
+  const button = document.querySelector(".more-button");
+
+  const isOpen = menu.classList.toggle("show");
+
+  button.setAttribute("aria-expanded", isOpen);
+}
+
+function closeMoreMenu() {
+  const menu = document.getElementById("moreDropdown");
+  const button = document.querySelector(".more-button");
+
+  menu.classList.remove("show");
+  button.setAttribute("aria-expanded", "false");
+}
+
+document.addEventListener("click", function(event) {
+  const menu = document.querySelector(".more-menu");
+
+  if (!menu.contains(event.target)) {
+    closeMoreMenu();
+  }
+});
+</script>
+
 </body>
 </html>
