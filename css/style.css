@@ -1560,3 +1560,69 @@ button, input {
   }
 
 }
+/* ATHAK ONE HEADER FINAL FIX */
+
+.header {
+  position: relative;
+  z-index: 10000;
+  overflow: visible !important;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow: visible !important;
+  white-space: nowrap;
+}
+
+.more-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.more-button {
+  border: none;
+  background: transparent;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 200px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  z-index: 99999;
+}
+
+.more-menu:not(.open) .more-dropdown {
+  display: none !important;
+}
+
+.more-menu.open .more-dropdown {
+  display: block !important;
+}
+
+@media (max-width: 700px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .navigation {
+    width: 100%;
+    order: 3;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    gap: 16px;
+  }
+
+  .more-dropdown {
+    right: 0;
+    left: auto;
+  }
+}
