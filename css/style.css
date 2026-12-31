@@ -1511,3 +1511,20 @@ button, input {
 .more-menu:focus-within .more-dropdown {
   display: block;
 }
+/* MORE MENU CLICK SUPPORT */
+
+.more-menu.open .more-dropdown {
+  display: block !important;
+}
+
+.more-button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 700px) {
+  .more-dropdown {
+    right: 0;
+    min-width: 180px;
+  }
+}
