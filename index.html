@@ -4,12 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ATHAK ONE - Study, Skill and Earn. A complete student ecosystem.">
   <title>ATHAK ONE | The Complete Student Ecosystem</title>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 <header class="header">
+
   <a href="index.html" class="brand">
     <span class="logo">A</span>
     <span class="brand-name">ATHAK <b>ONE</b></span>
@@ -26,145 +31,252 @@
   </nav>
 
   <div class="header-actions">
-    <button class="search-icon">⌕</button>
+    <button class="search-icon" aria-label="Search">⌕</button>
     <button class="language">EN⌄</button>
     <a href="login.html" class="login-btn">Login / Sign Up</a>
   </div>
+
 </header>
 
 <main>
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>Study <span>•</span> <em>Skill</em> <span>•</span> Earn</h1>
-    <p>Notes, PDFs, Projects, Career & Earning Opportunities<br>
-    for Every Student.</p>
+  <!-- HERO SECTION -->
 
-    <div class="search-box">
-      <span>⌕</span>
-      <input type="search" placeholder="Search notes, subjects, projects, tools...">
-      <button>Search</button>
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Study <span>•</span>
+        <em>Skill</em>
+        <span>•</span> Earn
+      </h1>
+
+      <p>
+        Notes, PDFs, Projects, Career & Earning Opportunities
+        <br>
+        for Every Student.
+      </p>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Search notes, subjects, projects, tools..."
+          aria-label="Search resources"
+        >
+        <button type="button">Search</button>
+      </div>
+
+      <div class="course-shortcuts">
+        <a href="#courses">B.Com</a>
+        <a href="#courses">BBA</a>
+        <a href="#courses">BCA</a>
+        <a href="#courses">BMS</a>
+        <a href="#courses">Other</a>
+      </div>
+
     </div>
 
-    <div class="course-shortcuts">
-      <a href="#courses">♧ B.Com</a>
-      <a href="#courses">♧ BBA</a>
-      <a href="#courses">♧ BCA</a>
-      <a href="#courses">♧ BMS</a>
-      <a href="#courses">♧ Other</a>
+    <!-- HERO IMAGE -->
+
+    <div class="hero-art">
+
+      <img
+        src="images/file_00000000d7bc92119135b05fceff06f4.png"
+        alt="ATHAK ONE books, graduation cap and student learning illustration"
+        class="hero-image"
+        style="display:block;width:100%;max-width:520px;max-height:280px;height:auto;object-fit:contain;margin:auto;"
+      >
+
     </div>
-  </div>
 
-  <div class="hero-art">
-  <img
-    src="images/file_00000000d7bc92119135b05fceff06f4.png"
-    alt="ATHAK ONE Student Learning Illustration"
-    class="hero-image"
-  >
-  </div>
-</section>
-
-<section class="dashboard" id="learn">
-
-  <div class="quick-links">
-    <a href="#resources"><span>▣</span>Study Notes</a>
-    <a href="#resources"><span>PDF</span>PDFs</a>
-    <a href="#resources"><span>▤</span>Projects</a>
-    <a href="#resources"><span>CV</span>Resume</a>
-    <a href="#resources"><span>▷</span>Lectures</a>
-    <a href="#tools"><span>AI</span>AI Assistant</a>
-    <a href="#work"><span>▱</span>Earn with ATHAK</a>
-    <a href="#community"><span>♧</span>Community</a>
-  </div>
-
-  <section class="courses" id="courses">
-    <h2>Explore by Course <a href="#more">View All →</a></h2>
-
-    <div class="course-grid">
-      <a class="course-card" href="#resources">
-        <h3>B.Com</h3>
-        <p>Notes • PYQs • Projects<br>Complete Study Material</p>
-      </a>
-
-      <a class="course-card" href="#resources">
-        <h3>BBA</h3>
-        <p>Notes • Case Studies<br>Projects • PPT</p>
-      </a>
-
-      <a class="course-card" href="#resources">
-        <h3>BCA</h3>
-        <p>Notes • Projects<br>Programming • Coding</p>
-      </a>
-
-      <a class="course-card" href="#more">
-        <h3>More Courses</h3>
-        <p>BA • BMS • B.Voc<br>Certifications • Others</p>
-      </a>
-    </div>
   </section>
 
-  <section class="resources" id="resources">
-    <h2>Latest Resources <a href="#resources">View All →</a></h2>
 
-    <div class="resource-tabs">
-      <button>All</button>
-      <button>Notes</button>
-      <button>PYQs</button>
-      <button>Projects</button>
-      <button>Lectures</button>
-      <button>Tools</button>
+  <!-- DASHBOARD -->
+
+  <section class="dashboard" id="learn">
+
+    <!-- QUICK ACCESS -->
+
+    <div class="quick-links">
+
+      <a href="#resources">
+        <span>▣</span>
+        Study Notes
+      </a>
+
+      <a href="#resources">
+        <span>PDF</span>
+        PDFs
+      </a>
+
+      <a href="#resources">
+        <span>▤</span>
+        Projects
+      </a>
+
+      <a href="#resources">
+        <span>CV</span>
+        Resume
+      </a>
+
+      <a href="#resources">
+        <span>▷</span>
+        Lectures
+      </a>
+
+      <a href="#tools">
+        <span>AI</span>
+        AI Assistant
+      </a>
+
+      <a href="#work">
+        <span>▱</span>
+        Earn with ATHAK
+      </a>
+
+      <a href="#community">
+        <span>♧</span>
+        Community
+      </a>
+
     </div>
 
-    <div class="resource-list">
-      Latest study resources will appear here.
-    </div>
+
+    <!-- COURSE SECTION -->
+
+    <section class="courses" id="courses" style="grid-column:1;">
+
+      <h2>
+        Explore by Course
+        <a href="#more">View All →</a>
+      </h2>
+
+      <div class="course-grid">
+
+        <a class="course-card" href="#resources">
+          <h3>B.Com</h3>
+          <p>
+            Notes • PYQs • Projects
+            <br>
+            Complete Study Material
+          </p>
+        </a>
+
+        <a class="course-card" href="#resources">
+          <h3>BBA</h3>
+          <p>
+            Notes • Case Studies
+            <br>
+            Projects • PPT
+          </p>
+        </a>
+
+        <a class="course-card" href="#resources">
+          <h3>BCA</h3>
+          <p>
+            Notes • Projects
+            <br>
+            Programming • Coding
+          </p>
+        </a>
+
+        <a class="course-card" href="#more">
+          <h3>More Courses</h3>
+          <p>
+            BA • BMS • B.Voc
+            <br>
+            Certifications • Others
+          </p>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- LATEST RESOURCES -->
+
+    <section class="resources" id="resources" style="grid-column:1;">
+
+      <h2>
+        Latest Resources
+        <a href="#resources">View All →</a>
+      </h2>
+
+      <div class="resource-tabs">
+        <button type="button">All</button>
+        <button type="button">Notes</button>
+        <button type="button">PYQs</button>
+        <button type="button">Projects</button>
+        <button type="button">Lectures</button>
+        <button type="button">Tools</button>
+      </div>
+
+      <div class="resource-list">
+        Latest study resources will appear here.
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDEBAR -->
+
+    <aside
+      class="sidebar"
+      style="grid-column:2;grid-row:2 / span 2;"
+    >
+
+      <div class="work-card" id="work">
+
+        <span>ATHAK WORK</span>
+
+        <h3>
+          Earn While
+          <br>
+          You Learn
+        </h3>
+
+        <p>
+          Find flexible, student-friendly work and part-time opportunities.
+        </p>
+
+        <a href="#work">Explore Jobs →</a>
+
+      </div>
+
+
+      <div class="why-card">
+
+        <h3>✦ Why ATHAK ONE?</h3>
+
+        <p>✓ Exam-Oriented & Quality Notes</p>
+
+        <p>✓ Study + Career + Earning in One Place</p>
+
+        <p>✓ Marathi, Hindi & English</p>
+
+        <p>✓ Built for Maharashtra Students</p>
+
+      </div>
+
+    </aside>
+
   </section>
-
-  <aside class="sidebar">
-    <div class="work-card" id="work">
-      <span>ATHAK WORK</span>
-      <h3>Earn While<br>You Learn</h3>
-      <p>Find flexible, student-friendly work and part-time opportunities.</p>
-      <a href="#work">Explore Jobs →</a>
-    </div>
-
-    <div class="why-card">
-      <h3>✦ Why ATHAK ONE?</h3>
-      <p>✓ Exam-Oriented & Quality Notes</p>
-      <p>✓ Study + Career + Earning in One Place</p>
-      <p>✓ Marathi, Hindi & English</p>
-      <p>✓ Built for Maharashtra Students</p>
-    </div>
-  </aside>
-
-  <section class="courses" id="more">
-    <h2>Explore Our Courses <a href="#courses">View All →</a></h2>
-    <div class="course-grid">
-      <a class="course-card" href="#resources">
-        <h3>B.Com</h3>
-        <p>Complete Study Material, PYQs, Projects & More</p>
-      </a>
-      <a class="course-card" href="#resources">
-        <h3>BBA</h3>
-        <p>Notes, Case Studies, Projects & PPTs</p>
-      </a>
-      <a class="course-card" href="#resources">
-        <h3>BCA</h3>
-        <p>Programming Notes, Projects & Coding</p>
-      </a>
-      <a class="course-card" href="#resources">
-        <h3>More Courses</h3>
-        <p>BA, BMS, B.Voc, Certifications & Others</p>
-      </a>
-    </div>
-  </section>
-
-</section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer id="community">
-  <p>© 2026 ATHAK ONE. Study • Skill • Earn.</p>
+
+  <p>© 2026 ATHAK ONE. All Rights Reserved.</p>
+
+  <p>Study • Skill • Earn</p>
+
 </footer>
 
 </body>
