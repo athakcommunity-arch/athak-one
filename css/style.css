@@ -1390,3 +1390,31 @@ button, input {
     grid-template-columns: 1fr;
   }
 }
+/* TOOLS TEXT VISIBILITY FIX */
+
+.tools-section .tool-card {
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: visible;
+}
+
+.tools-section .tool-card h3 {
+  display: block !important;
+  color: #6841c6 !important;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.tools-section .tool-card p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #625b73 !important;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
