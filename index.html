@@ -340,6 +340,26 @@
   </div>
 
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+  const moreButton = document.querySelector(".more-button");
+  const moreMenu = document.querySelector(".more-menu");
+
+  if (moreButton && moreMenu) {
+
+    moreButton.addEventListener("click", function (event) {
+      event.stopPropagation();
+      moreMenu.classList.toggle("open");
+    });
+
+    document.addEventListener("click", function () {
+      moreMenu.classList.remove("open");
+    });
+
+  }
+
+});
+</script>
 </body>
 </html>
