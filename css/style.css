@@ -1310,3 +1310,83 @@ button, input {
     gap: 15px;
   }
 }
+/* ATHAK ONE PREMIUM TOOLS SECTION */
+
+.tools-section {
+  padding: 55px 25px;
+  background: #f8f6ff;
+  text-align: center;
+  border-radius: 24px;
+  margin: 35px 0;
+}
+
+.tools-section h2 {
+  color: #241b45;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.tools-section > p {
+  color: #77718a;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.tool-card {
+  background: #ffffff;
+  padding: 25px 18px;
+  border: 1px solid #ebe5ff;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(55, 35, 100, 0.06);
+  transition: 0.3s;
+}
+
+.tool-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(80, 50, 150, 0.12);
+}
+
+.tool-card h3 {
+  color: #6841c6;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.tool-card p {
+  color: #77718a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .tools-section {
+    padding: 35px 16px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .tool-card {
+    padding: 20px 12px;
+  }
+
+  .tools-section h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
