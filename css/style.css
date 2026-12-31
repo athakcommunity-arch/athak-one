@@ -1462,3 +1462,52 @@ button, input {
     grid-template-columns: 1fr !important;
   }
 }
+/* ATHAK ONE MORE DROPDOWN */
+
+.more-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.more-button {
+  background: transparent;
+  border: none;
+  color: #29233d;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.more-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid #eee7ff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(40, 20, 80, 0.13);
+  padding: 8px;
+  z-index: 999;
+}
+
+.more-dropdown a {
+  display: block;
+  padding: 12px;
+  color: #34264f;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.more-dropdown a:hover {
+  background: #f2edff;
+  color: #7046c7;
+}
+
+.more-menu:hover .more-dropdown,
+.more-menu:focus-within .more-dropdown {
+  display: block;
+}
