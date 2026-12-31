@@ -34,20 +34,27 @@
 
     <!-- MORE DROPDOWN -->
 
-    <details class="more-menu">
+<div class="more-menu">
 
-      <summary class="more-button">
-        More <span>⌄</span>
-      </summary>
+  <button
+    class="more-button"
+    type="button"
+    aria-expanded="false"
+    onclick="toggleMoreMenu()"
+  >
+    More <span>⌄</span>
+  </button>
 
-      <div class="more-dropdown">
-        <a href="#about">About ATHAK ONE</a>
-        <a href="#community">Student Community</a>
-        <a href="#contact">Contact Us</a>
-        <a href="#faq">FAQs</a>
-      </div>
+  <div class="more-dropdown" id="moreDropdown">
+    <a href="#about" onclick="closeMoreMenu()">About ATHAK ONE</a>
+    <a href="#community" onclick="closeMoreMenu()">Student Community</a>
+    <a href="#contact" onclick="closeMoreMenu()">Contact Us</a>
+    <a href="#faq" onclick="closeMoreMenu()">FAQs</a>
+  </div>
 
-    </details>
+</div>
+    
+  
 
   </nav>
 
