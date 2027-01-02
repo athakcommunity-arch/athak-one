@@ -5,99 +5,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="ATHAK ONE - Study, Skill and Earn. The Complete Student Ecosystem.">
-
+  <meta name="description" content="ATHAK ONE - The Complete Student Ecosystem. Study, Skill and Earn.">
   <title>ATHAK ONE | The Complete Student Ecosystem</title>
-
+  <link rel="icon" type="image/png" href="images/athak-one-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-<!-- HEADER -->
-
-<header class="header">
-
-  <a href="index.html" class="brand">
-    <span class="logo">A</span>
-    <span class="brand-name">ATHAK <b>ONE</b></span>
-    <span class="brand-tagline">The Complete<br>Student Ecosystem</span>
+<header class="site-header">
+  <a href="index.html" class="header-logo" aria-label="ATHAK ONE Home">
+    <img src="images/file_0000000068b09210946645ac538bf118.png" alt="ATHAK ONE - The Complete Student Ecosystem">
   </a>
 
-  <nav class="navigation">
-
-    <a class="active" href="index.html">Home</a>
+  <nav class="main-nav" id="mainNav">
+    <a class="active" href="#home">Home</a>
     <a href="#learn">Learn</a>
     <a href="#work">Work</a>
     <a href="#tools">Tools</a>
     <a href="#community">Community</a>
-
-    <!-- MORE DROPDOWN -->
-
-<div class="more-menu">
-
-  <button
-    class="more-button"
-    type="button"
-    aria-expanded="false"
-    onclick="toggleMoreMenu()"
-  >
-    More <span>⌄</span>
-  </button>
-
-  <div class="more-dropdown" id="moreDropdown">
-    <a href="#about" onclick="closeMoreMenu()">About ATHAK ONE</a>
-    <a href="#community" onclick="closeMoreMenu()">Student Community</a>
-    <a href="#contact" onclick="closeMoreMenu()">Contact Us</a>
-    <a href="#faq" onclick="closeMoreMenu()">FAQs</a>
-  </div>
-
-</div>
-    
-  
-
+    <div class="more-menu">
+      <button class="more-button" id="moreButton" type="button" aria-expanded="false">
+        More <span>⌄</span>
+      </button>
+      <div class="more-dropdown" id="moreDropdown">
+        <a href="#about">About ATHAK ONE</a>
+        <a href="#community">Student Community</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#faq">FAQs</a>
+      </div>
+    </div>
   </nav>
 
   <div class="header-actions">
-    <button class="search-icon" type="button" aria-label="Search">⌕</button>
-    <button class="language" type="button">EN⌄</button>
+    <select class="language-select" aria-label="Select language">
+      <option value="en">EN</option>
+      <option value="mr">मराठी</option>
+      <option value="hi">हिन्दी</option>
+    </select>
     <a href="login.html" class="login-btn">Login / Sign Up</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   </div>
-
 </header>
 
-
 <main>
-
-  <!-- HERO SECTION -->
-
   <section class="hero" id="home">
-
     <div class="hero-content">
+      <span class="eyebrow">THE COMPLETE STUDENT ECOSYSTEM</span>
+      <h1>Study <span>•</span> <em>Skill</em> <span>•</span> Earn</h1>
+      <p>Notes, PDFs, Projects, Career &amp; Earning Opportunities<br>for Every Student.</p>
 
-      <h1>
-        Study <span>•</span>
-        <em>Skill</em>
-        <span>•</span> Earn
-      </h1>
-
-      <p>
-        Notes, PDFs, Projects, Career & Earning Opportunities
-        <br>
-        for Every Student.
-      </p>
-
-      <div class="search-box">
-        <span>⌕</span>
-
-        <input
-          type="search"
-          placeholder="Search notes, subjects, projects, tools..."
-          aria-label="Search resources"
-        >
-
-        <button type="button">Search</button>
-      </div>
+      <form class="search-box" id="searchForm">
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="siteSearch" type="search" placeholder="Search notes, subjects, projects, tools..." aria-label="Search resources">
+        <button type="submit">Search</button>
+      </form>
 
       <div class="course-shortcuts">
         <a href="#courses">B.Com</a>
@@ -106,319 +67,162 @@
         <a href="#courses">BMS</a>
         <a href="#courses">Other</a>
       </div>
-
     </div>
 
     <div class="hero-art">
-
-      <img
-        src="https://athakcommunity-arch.github.io/athak-one/images/file_00000000d7bc92119135b05fceff06f4.png"
-        alt="ATHAK ONE student learning illustration"
-        class="hero-image"
-      >
-
+      <img src="https://athakcommunity-arch.github.io/athak-one/images/file_00000000d7bc92119135b05fceff06f4.png"
+           alt="ATHAK ONE student learning illustration" class="hero-image">
     </div>
-
   </section>
 
-
-  <!-- DASHBOARD -->
-
   <section class="dashboard" id="learn">
-
-    <!-- QUICK ACCESS -->
-
     <div class="quick-links">
-
-      <a href="#resources">
-        <span>▣</span>
-        Study Notes
-      </a>
-
-      <a href="#resources">
-        <span>PDF</span>
-        PDFs
-      </a>
-
-      <a href="#resources">
-        <span>▤</span>
-        Projects
-      </a>
-
-      <a href="#resources">
-        <span>CV</span>
-        Resume
-      </a>
-
-      <a href="#resources">
-        <span>▷</span>
-        Lectures
-      </a>
-
-      <a href="#tools">
-        <span>AI</span>
-        AI Assistant
-      </a>
-
-      <a href="#work">
-        <span>▱</span>
-        Earn with ATHAK
-      </a>
-
-      <a href="#community">
-        <span>♧</span>
-        Community
-      </a>
-
+      <a href="#resources"><span>▣</span>Study Notes</a>
+      <a href="#resources"><span>PDF</span>PDFs</a>
+      <a href="#resources"><span>▤</span>Projects</a>
+      <a href="#resources"><span>CV</span>Resume</a>
+      <a href="#resources"><span>▷</span>Lectures</a>
+      <a href="#tools"><span>AI</span>AI Assistant</a>
+      <a href="#work"><span>▱</span>Earn with ATHAK</a>
+      <a href="#community"><span>♧</span>Community</a>
     </div>
 
-
-    <!-- COURSES -->
-
-    <section class="courses" id="courses" style="grid-column:1;">
-
-      <h2>
-        Explore by Course
-        <a href="#courses">View All →</a>
-      </h2>
-
+    <section class="courses" id="courses">
+      <h2>Explore by Course <a href="#courses">View All →</a></h2>
       <div class="course-grid">
-
         <a class="course-card" href="#resources">
           <h3>B.Com</h3>
-          <p>
-            Notes • PYQs • Projects
-            <br>
-            Complete Study Material
-          </p>
+          <p>Notes • PYQs • Projects<br>Complete Study Material</p>
         </a>
-
         <a class="course-card" href="#resources">
           <h3>BBA</h3>
-          <p>
-            Notes • Case Studies
-            <br>
-            Projects • PPT
-          </p>
+          <p>Notes • Case Studies<br>Projects • PPT</p>
         </a>
-
         <a class="course-card" href="#resources">
           <h3>BCA</h3>
-          <p>
-            Notes • Projects
-            <br>
-            Programming • Coding
-          </p>
+          <p>Notes • Projects<br>Programming • Coding</p>
         </a>
-
         <a class="course-card" href="#courses">
           <h3>More Courses</h3>
-          <p>
-            BA • BMS • B.Voc
-            <br>
-            Certifications • Others
-          </p>
+          <p>BA • BMS • B.Voc<br>Certifications • Others</p>
         </a>
-
       </div>
-
     </section>
 
-
-    <!-- RESOURCES -->
-
-    <section class="resources" id="resources" style="grid-column:1;">
-
-      <h2>
-        Latest Resources
-        <a href="#resources">View All →</a>
-      </h2>
-
+    <section class="resources" id="resources">
+      <h2>Latest Resources <a href="#resources">View All →</a></h2>
       <div class="resource-tabs">
-
-        <button type="button">All</button>
+        <button class="selected" type="button">All</button>
         <button type="button">Notes</button>
         <button type="button">PYQs</button>
         <button type="button">Projects</button>
         <button type="button">Lectures</button>
         <button type="button">Tools</button>
-
       </div>
-
-      <div class="resource-list">
-        Latest study resources will appear here.
-      </div>
-
+      <div class="resource-list">Latest study resources will appear here.</div>
     </section>
 
-
-    <!-- SIDEBAR -->
-
-    <aside class="sidebar" style="grid-column:2;grid-row:2 / span 2;">
-
+    <aside class="sidebar">
       <div class="work-card" id="work">
-
         <span>ATHAK WORK</span>
-
-        <h3>
-          Earn While
-          <br>
-          You Learn
-        </h3>
-
-        <p>
-          Find flexible, student-friendly work and part-time opportunities.
-        </p>
-
+        <h3>Earn While<br>You Learn</h3>
+        <p>Find flexible, student-friendly work and part-time opportunities.</p>
         <a href="#work">Explore Jobs →</a>
-
       </div>
 
       <div class="why-card">
-
         <h3>✦ Why ATHAK ONE?</h3>
-
-        <p>✓ Exam-Oriented & Quality Notes</p>
+        <p>✓ Exam-Oriented &amp; Quality Notes</p>
         <p>✓ Study + Career + Earning in One Place</p>
-        <p>✓ Marathi, Hindi & English</p>
+        <p>✓ Marathi, Hindi &amp; English</p>
         <p>✓ Built for Maharashtra Students</p>
-
       </div>
-
     </aside>
-
   </section>
-
-
-  <!-- STUDENT TOOLS -->
 
   <section id="tools" class="tools-section">
-
     <h2>Student Tools</h2>
-
     <p>Useful tools to make your student life easier.</p>
-
     <div class="tools-grid">
-
-      <div class="tool-card">
-        <h3>AI Student Assistant</h3>
-        <p>Get help with your study questions.</p>
-      </div>
-
-      <div class="tool-card">
-        <h3>Resume Builder</h3>
-        <p>Create a professional student resume.</p>
-      </div>
-
-      <div class="tool-card">
-        <h3>PDF Tools</h3>
-        <p>Manage your study PDF documents.</p>
-      </div>
-
-      <div class="tool-card">
-        <h3>Study Planner</h3>
-        <p>Organise your study schedule.</p>
-      </div>
-
+      <div class="tool-card"><h3>AI Student Assistant</h3><p>Get help with your study questions.</p></div>
+      <div class="tool-card"><h3>Resume Builder</h3><p>Create a professional student resume.</p></div>
+      <div class="tool-card"><h3>PDF Tools</h3><p>Manage your study PDF documents.</p></div>
+      <div class="tool-card"><h3>Study Planner</h3><p>Organise your study schedule.</p></div>
     </div>
-
   </section>
-
-
-  <!-- ABOUT -->
 
   <section id="about" class="tools-section">
-
     <h2>About ATHAK ONE</h2>
-
-    <p>
-      ATHAK ONE is a complete student ecosystem
-      designed to help students Study, Skill and Earn.
-    </p>
-
+    <p>ATHAK ONE is a complete student ecosystem designed to help students Study, Skill and Earn.</p>
   </section>
-
-
-  <!-- FAQ -->
 
   <section id="faq" class="tools-section">
-
     <h2>Frequently Asked Questions</h2>
-
     <p>More information about ATHAK ONE will be available here.</p>
-
   </section>
-
-
-  <!-- CONTACT -->
 
   <section id="contact" class="tools-section">
-
     <h2>Contact ATHAK ONE</h2>
-
     <p>Contact information will be updated soon.</p>
-
   </section>
-
 </main>
 
-
-<!-- FOOTER -->
-
 <footer id="community" class="footer">
-
   <div class="footer-content">
-
     <div class="footer-brand">
-      <h2>ATHAK ONE</h2>
+      <img src="images/file_0000000068b09210946645ac538bf118.png" alt="ATHAK ONE Logo">
       <p>The Complete Student Ecosystem</p>
       <p>Study • Skill • Earn</p>
     </div>
-
     <div class="footer-links">
-
       <a href="#home">Home</a>
       <a href="#learn">Learn</a>
       <a href="#work">Work</a>
       <a href="#tools">Tools</a>
       <a href="#community">Community</a>
-
     </div>
-
-    <p class="footer-copyright">
-      © 2026 ATHAK ONE. All Rights Reserved.
-    </p>
-
+    <p class="footer-copyright">© 2027 ATHAK ONE. All Rights Reserved.</p>
   </div>
-
 </footer>
 
 <script>
-function toggleMoreMenu() {
-  const menu = document.getElementById("moreDropdown");
-  const button = document.querySelector(".more-button");
+const moreButton = document.getElementById("moreButton");
+const moreDropdown = document.getElementById("moreDropdown");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-  const isOpen = menu.classList.toggle("show");
+moreButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const open = moreDropdown.classList.toggle("show");
+  moreButton.setAttribute("aria-expanded", String(open));
+});
 
-  button.setAttribute("aria-expanded", isOpen);
-}
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".more-menu")) {
+    moreDropdown.classList.remove("show");
+    moreButton.setAttribute("aria-expanded", "false");
+  }
+});
 
-function closeMoreMenu() {
-  const menu = document.getElementById("moreDropdown");
-  const button = document.querySelector(".more-button");
+menuToggle.addEventListener("click", () => {
+  const open = mainNav.classList.toggle("nav-open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
 
-  menu.classList.remove("show");
-  button.setAttribute("aria-expanded", "false");
-}
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("nav-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
 
-document.addEventListener("click", function(event) {
-  const menu = document.querySelector(".more-menu");
-
-  if (!menu.contains(event.target)) {
-    closeMoreMenu();
+document.getElementById("searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const query = document.getElementById("siteSearch").value.trim();
+  if (query) {
+    document.getElementById("resources").scrollIntoView({behavior:"smooth"});
   }
 });
 </script>
-
 </body>
 </html>
