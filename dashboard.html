@@ -5,84 +5,223 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Dashboard | ATHAK ONE</title>
-<link rel="stylesheet" href="css/style.css">
 <style>
-body{background:#f8f6fc}
-.top{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.brand{font-size:22px;font-weight:900;color:#6738c7}
-.logout{background:#6738c7;color:white;border:0;padding:10px 16px;border-radius:8px}
-.container{max-width:1100px;margin:35px auto;padding:20px}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5fc;font-family:Arial,sans-serif;color:#241b35}
+.top{background:#fff;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;gap:12px}
+.dashboard-brand{font-size:clamp(20px,5vw,27px);font-weight:900;color:#6738c7;white-space:nowrap;letter-spacing:.5px}
+.logout{background:#6738c7;color:white;border:0;padding:11px 17px;border-radius:9px;font-weight:700;cursor:pointer}
+.container{max-width:1050px;margin:30px auto;padding:0 20px}
 .welcome{background:linear-gradient(120deg,#6738c7,#432080);color:white;padding:30px;border-radius:18px}
-.welcome h1{font-size:28px;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:25px}
-.card{background:white;padding:22px;border:1px solid #eee;border-radius:14px}
-.card h3{color:#6738c7;margin-bottom:8px}
-.card p{font-size:13px;color:#777}
-.card a{display:inline-block;margin-top:12px;color:#6738c7;font-weight:bold}
-@media(max-width:600px){.top{padding:15px}.container{margin:15px auto}.welcome h1{font-size:23px}}
+.welcome h1{font-size:28px;margin:0 0 9px;overflow-wrap:anywhere}
+.welcome p{margin:0;color:#eee;font-size:14px}
+.section-title{margin:28px 0 15px;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#fff;padding:22px;border:1px solid #eee;border-radius:14px}
+.card h3{color:#6738c7;margin:0 0 9px;font-size:18px}
+.card p{font-size:13px;color:#777;line-height:1.5;margin:0}
+.card a{display:inline-block;margin-top:13px;color:#6738c7;font-weight:700;text-decoration:none;font-size:14px}
+.profile-card{background:#fff;padding:24px;border:1px solid #eee;border-radius:15px;margin-top:15px}
+.profile-card h2{margin:0 0 6px;font-size:21px}
+.profile-note{font-size:13px;color:#777;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #ded8e9;border-radius:9px;font-size:14px;background:#fff}
+input:focus,select:focus{outline:2px solid #6738c733;border-color:#6738c7}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.save{background:#6738c7;color:#fff;border:0;border-radius:9px;padding:13px 20px;font-weight:700;margin-top:20px;cursor:pointer}
+.save:disabled,.logout:disabled{opacity:.6;cursor:not-allowed}
+.status{font-size:13px;min-height:18px;margin-top:12px}
+.loading{padding:40px;text-align:center;color:#777}
+@media(max-width:600px){.top{padding:14px 17px}.container{margin:18px auto;padding:0 14px}.welcome{padding:23px}.welcome h1{font-size:23px}.profile-grid{grid-template-columns:1fr}.profile-card{padding:19px}}
 </style>
 </head>
 <body>
 
 <header class="top">
-<div class="brand">ATHAK ONE</div>
-<button class="logout" id="logoutBtn">Logout</button>
+  <div class="dashboard-brand">ATHAK ONE</div>
+  <button class="logout" id="logoutBtn" type="button">Logout</button>
 </header>
 
 <main class="container">
-<section class="welcome">
-<h1>Welcome, <span id="studentName">Student</span>!</h1>
-<p>Your journey begins here. Study • Skill • Earn.</p>
-</section>
+  <div class="loading" id="loading">Loading your dashboard...</div>
 
-<h2 style="margin-top:30px">Your Student Dashboard</h2>
+  <div id="dashboardContent" hidden>
+    <section class="welcome">
+      <h1>Welcome, <span id="studentName">Student</span>!</h1>
+      <p>Your journey begins here. Study • Skill • Earn.</p>
+    </section>
 
-<div class="grid">
-<div class="card">
-<h3>📚 Study Resources</h3>
-<p>Notes, PDFs and learning material.</p>
-<a href="index.html">Explore Resources →</a>
-</div>
+    <h2 class="section-title">Your Student Dashboard</h2>
 
-<div class="card">
-<h3>💼 Find Work</h3>
-<p>Explore student opportunities and gigs.</p>
-<a href="index.html">Explore Work →</a>
-</div>
+    <section class="grid">
+      <article class="card">
+        <h3>📚 Study Resources</h3>
+        <p>Notes, PDFs and learning material.</p>
+        <a href="index.html">Explore Resources →</a>
+      </article>
 
-<div class="card">
-<h3>🧠 AI Assistant</h3>
-<p>Get help with your studies.</p>
-<a href="index.html">Explore Tools →</a>
-</div>
+      <article class="card">
+        <h3>💼 Find Work</h3>
+        <p>Explore student opportunities and gigs.</p>
+        <a href="index.html">Explore Work →</a>
+      </article>
 
-<div class="card">
-<h3>👤 My Profile</h3>
-<p id="studentEmail"></p>
-</div>
-</div>
+      <article class="card">
+        <h3>🧠 AI Assistant</h3>
+        <p>Get help with your studies.</p>
+        <a href="index.html">Explore Tools →</a>
+      </article>
+
+      <article class="card">
+        <h3>👤 Account</h3>
+        <p id="studentEmail">Email loading...</p>
+      </article>
+    </section>
+
+    <h2 class="section-title">My Profile</h2>
+
+    <section class="profile-card">
+      <h2>Personal Information</h2>
+      <p class="profile-note">Update your student details below.</p>
+
+      <form id="profileForm">
+        <div class="profile-grid">
+          <div>
+            <label for="profileName">Full Name</label>
+            <input id="profileName" type="text" minlength="2" maxlength="80" required>
+          </div>
+
+          <div>
+            <label for="profilePhone">Mobile Number</label>
+            <input id="profilePhone" type="tel" inputmode="numeric" maxlength="15" placeholder="Enter mobile number">
+          </div>
+
+          <div>
+            <label for="profileCourse">Course</label>
+            <input id="profileCourse" type="text" maxlength="80" placeholder="Example: B.Com">
+          </div>
+
+          <div>
+            <label for="profileLanguage">Preferred Language</label>
+            <select id="profileLanguage">
+              <option value="Marathi">Marathi</option>
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="save" id="saveBtn" type="submit">Save Profile</button>
+        <p class="status" id="profileStatus" role="status"></p>
+      </form>
+    </section>
+  </div>
 </main>
 
 <script type="module">
-import {auth,logoutUser} from "./js/auth.js";
-import {
-onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { auth, logoutUser } from "./js/auth.js";
+import { getStudentProfile, updateStudentProfile } from "./js/database.js";
+import { updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-onAuthStateChanged(auth,user=>{
-if(!user){
-window.location.href="login.html";
-return;
-}
-document.getElementById("studentName").textContent=
-user.displayName || "Student";
-document.getElementById("studentEmail").textContent=
-user.email || "Email not available";
+const loading = document.getElementById("loading");
+const content = document.getElementById("dashboardContent");
+const profileForm = document.getElementById("profileForm");
+const profileStatus = document.getElementById("profileStatus");
+const saveBtn = document.getElementById("saveBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+let currentUser = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    const profile = await getStudentProfile(user.uid);
+
+    document.getElementById("studentName").textContent =
+      profile?.name || user.displayName || "Student";
+
+    document.getElementById("studentEmail").textContent =
+      user.email || "Email not available";
+
+    document.getElementById("profileName").value =
+      profile?.name || user.displayName || "";
+
+    document.getElementById("profilePhone").value =
+      profile?.phone || "";
+
+    document.getElementById("profileCourse").value =
+      profile?.course || "";
+
+    document.getElementById("profileLanguage").value =
+      profile?.preferredLanguage || "Marathi";
+
+    loading.hidden = true;
+    content.hidden = false;
+  } catch (error) {
+    console.error("Profile loading error:", error);
+    loading.textContent = "Unable to load your profile. Please refresh the page.";
+  }
 });
 
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
-await logoutUser();
-window.location.href="login.html";
+profileForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  profileStatus.style.color = "#777";
+  profileStatus.textContent = "";
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Saving...";
+
+  const profileData = {
+    name: document.getElementById("profileName").value.trim(),
+    phone: document.getElementById("profilePhone").value.trim(),
+    course: document.getElementById("profileCourse").value.trim(),
+    preferredLanguage: document.getElementById("profileLanguage").value
+  };
+
+  try {
+    await updateStudentProfile(currentUser.uid, profileData);
+
+    if (currentUser.displayName !== profileData.name) {
+      await updateProfile(currentUser, {
+        displayName: profileData.name
+      });
+    }
+
+    document.getElementById("studentName").textContent = profileData.name;
+
+    profileStatus.style.color = "#18864b";
+    profileStatus.textContent = "Profile updated successfully!";
+  } catch (error) {
+    console.error("Profile update error:", error);
+    profileStatus.style.color = "#c0392b";
+    profileStatus.textContent = error.message || "Unable to update profile.";
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Save Profile";
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  logoutBtn.disabled = true;
+  logoutBtn.textContent = "Logging out...";
+
+  try {
+    await logoutUser();
+    window.location.replace("login.html");
+  } catch (error) {
+    console.error(error);
+    logoutBtn.disabled = false;
+    logoutBtn.textContent = "Logout";
+    alert("Logout failed. Please try again.");
+  }
 });
 </script>
 </body>
