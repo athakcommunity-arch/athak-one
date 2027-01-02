@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | ATHAK ONE</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f5f0ff}
+.auth{width:100%;max-width:430px;background:white;padding:30px;border-radius:20px;box-shadow:0 10px 35px #39206a15}
+.logo{text-align:center;font-size:29px;font-weight:900;color:#6738c7}
+h1{text-align:center;margin:12px 0 5px}
+.sub{text-align:center;color:#777;font-size:13px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#6738c7;color:white;font-weight:bold;margin-top:20px}
+.message{text-align:center;color:#c0392b;font-size:13px}
+.foot{text-align:center;font-size:13px;margin-top:20px}
+a{color:#6738c7}
+</style>
+</head>
+<body>
+<div class="auth">
+<div class="logo">ATHAK ONE</div>
+<h1>Create Account</h1>
+<p class="sub">Start your Study • Skill • Earn journey</p>
+
+<form id="registerForm">
+<label>Full Name</label>
+<input id="name" type="text" required maxlength="80" placeholder="Your full name">
+
+<label>Email Address</label>
+<input id="email" type="email" required placeholder="Your email">
+
+<label>Password</label>
+<input id="password" type="password" required minlength="6" placeholder="Minimum 6 characters">
+
+<label>Confirm Password</label>
+<input id="confirm" type="password" required minlength="6" placeholder="Confirm password">
+
+<button id="registerBtn">Create Account</button>
+</form>
+
+<p class="message" id="message"></p>
+<p class="foot">Already registered? <a href="login.html">Login</a></p>
+<p class="foot"><a href="index.html">Back to Home</a></p>
+</div>
+
+<script type="module">
+import {registerUser} from "./js/auth.js";
+
+const form=document.getElementById("registerForm");
+const message=document.getElementById("message");
+
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirm").value;
+const btn=document.getElementById("registerBtn");
+
+if(password!==confirm){
+message.textContent="Passwords do not match.";
+return;
+}
+
+btn.disabled=true;
+btn.textContent="Creating account...";
+
+try{
+await registerUser(name,email,password);
+window.location.href="dashboard.html";
+}catch(error){
+message.textContent="Registration failed: "+error.message;
+}finally{
+btn.disabled=false;
+btn.textContent="Create Account";
+}
+});
+</script>
+</body>
+</html>
