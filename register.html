@@ -5,163 +5,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register | ATHAK ONE</title>
-<link rel="stylesheet" href="css/style.css">
-
 <style>
-  .auth .brand-name {
-  display: block;
-  width: 100%;
-  text-align: center;
-  white-space: nowrap;
-  font-size: 30px;
-  line-height: 1.3;
-  font-weight: 900;
-  color: #6738c7;
-  margin: 0 0 22px;
-}
-
-.auth h1 {
-  margin: 10px 0;
-  font-size: 28px;
-  line-height: 1.3;
-}
-body{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
-  background:#f5f0ff;
-}
-.auth{
-  width:100%;
-  max-width:430px;
-  background:white;
-  padding:30px;
-  border-radius:20px;
-  box-shadow:0 10px 35px #39206a15;
-}
-.logo{
-  text-align:center;
-  font-size:29px;
-  font-weight:900;
-  color:#6738c7;
-}
-h1{text-align:center;margin:12px 0 5px}
-.sub{
-  text-align:center;
-  color:#777;
-  font-size:13px;
-  margin-bottom:20px;
-}
-label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:13px 0 7px;
-}
-input{
-  width:100%;
-  padding:13px;
-  border:1px solid #ddd;
-  border-radius:9px;
-  box-sizing:border-box;
-}
-button{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:9px;
-  background:#6738c7;
-  color:white;
-  font-weight:bold;
-  margin-top:20px;
-  cursor:pointer;
-}
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-.message{
-  text-align:center;
-  color:#c0392b;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-.foot{
-  text-align:center;
-  font-size:13px;
-  margin-top:20px;
-}
-a{color:#6738c7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#f5f0ff,#ebe3ff);font-family:Arial,sans-serif;color:#241b35}
+.auth{width:100%;max-width:440px;background:#fff;padding:30px 26px;border-radius:22px;box-shadow:0 15px 45px #39206a18}
+.register-brand{text-align:center;white-space:nowrap;font-size:clamp(25px,7vw,34px);font-weight:900;letter-spacing:1px;color:#6738c7;margin-bottom:20px}
+h1{text-align:center;font-size:27px;margin:0 0 7px}
+.sub{text-align:center;color:#777;font-size:14px;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+input{width:100%;padding:13px;border:1px solid #ded8e9;border-radius:10px;font-size:15px;outline:none}
+input:focus{border-color:#6738c7;box-shadow:0 0 0 3px #6738c71a}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#6738c7;color:white;font-size:15px;font-weight:700;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.message{text-align:center;font-size:13px;overflow-wrap:anywhere;min-height:18px;margin:13px 0}
+.foot{text-align:center;font-size:13px;margin-top:18px;color:#666}
+a{color:#6738c7;font-weight:700;text-decoration:none}
 </style>
 </head>
-
 <body>
-<div class="auth">
+<main class="auth">
+  <div class="register-brand">ATHAK ONE</div>
+  <h1>Create Account</h1>
+  <p class="sub">Start your Study • Skill • Earn journey</p>
 
-<div class="brand-name">ATHAK ONE</div>
+  <form id="registerForm">
+    <label for="name">Full Name</label>
+    <input id="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name">
 
-<h1>Create Account</h1>
-<p class="sub">Start your Study • Skill • Earn journey</p>
+    <label for="email">Email Address</label>
+    <input id="email" type="email" required autocomplete="email" placeholder="Your email">
 
-<form id="registerForm">
+    <label for="password">Password</label>
+    <input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters">
 
-<label>Full Name</label>
-<input
- id="name"
- type="text"
- required
- maxlength="80"
- autocomplete="name"
- placeholder="Your full name"
->
+    <label for="confirm">Confirm Password</label>
+    <input id="confirm" type="password" required minlength="6" autocomplete="new-password" placeholder="Confirm password">
 
-<label>Email Address</label>
-<input
- id="email"
- type="email"
- required
- autocomplete="email"
- placeholder="Your email"
->
+    <button id="registerBtn" type="submit">Create Account</button>
+  </form>
 
-<label>Password</label>
-<input
- id="password"
- type="password"
- required
- minlength="6"
- autocomplete="new-password"
- placeholder="Minimum 6 characters"
->
-
-<label>Confirm Password</label>
-<input
- id="confirm"
- type="password"
- required
- minlength="6"
- autocomplete="new-password"
- placeholder="Confirm password"
->
-
-<button id="registerBtn" type="submit">
-Create Account
-</button>
-
-</form>
-
-<p class="message" id="message" role="alert"></p>
-
-<p class="foot">
-Already registered? <a href="login.html">Login</a>
-</p>
-
-<p class="foot">
-<a href="index.html">Back to Home</a>
-</p>
-
-</div>
+  <p class="message" id="message" role="alert"></p>
+  <p class="foot">Already registered? <a href="login.html">Login</a></p>
+  <p class="foot"><a href="index.html">Back to Home</a></p>
+</main>
 
 <script type="module">
 import { registerUser } from "./js/auth.js";
@@ -170,10 +56,10 @@ const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
 const btn = document.getElementById("registerBtn");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
   message.textContent = "";
+  message.style.color = "#c0392b";
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
@@ -195,32 +81,23 @@ form.addEventListener("submit", async (e) => {
 
   try {
     await registerUser(name, email, password);
-
     message.style.color = "#18864b";
     message.textContent = "Account created successfully!";
-
     window.location.href = "dashboard.html";
-
   } catch (error) {
-    console.error("Registration error:", error);
+    console.error(error);
 
-    message.style.color = "#c0392b";
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered. Please login.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "auth/invalid-email": "Please enter a valid email address."
+    };
 
-    if (error.code === "auth/email-already-in-use") {
-      message.textContent = "This email is already registered. Please login.";
-    } else if (error.code === "auth/weak-password") {
-      message.textContent = "Please choose a stronger password.";
-    } else if (error.code === "auth/invalid-email") {
-      message.textContent = "Please enter a valid email address.";
-    } else {
-      message.textContent = "Registration failed: " + error.message;
-    }
-
+    message.textContent = messages[error.code] || error.message || "Registration failed.";
     btn.disabled = false;
     btn.textContent = "Create Account";
   }
 });
 </script>
-
 </body>
 </html>
