@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | ATHAK ONE</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:#f8f6fc}
+.top{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.brand{font-size:22px;font-weight:900;color:#6738c7}
+.logout{background:#6738c7;color:white;border:0;padding:10px 16px;border-radius:8px}
+.container{max-width:1100px;margin:35px auto;padding:20px}
+.welcome{background:linear-gradient(120deg,#6738c7,#432080);color:white;padding:30px;border-radius:18px}
+.welcome h1{font-size:28px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:25px}
+.card{background:white;padding:22px;border:1px solid #eee;border-radius:14px}
+.card h3{color:#6738c7;margin-bottom:8px}
+.card p{font-size:13px;color:#777}
+.card a{display:inline-block;margin-top:12px;color:#6738c7;font-weight:bold}
+@media(max-width:600px){.top{padding:15px}.container{margin:15px auto}.welcome h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="brand">ATHAK ONE</div>
+<button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+<section class="welcome">
+<h1>Welcome, <span id="studentName">Student</span>!</h1>
+<p>Your journey begins here. Study • Skill • Earn.</p>
+</section>
+
+<h2 style="margin-top:30px">Your Student Dashboard</h2>
+
+<div class="grid">
+<div class="card">
+<h3>📚 Study Resources</h3>
+<p>Notes, PDFs and learning material.</p>
+<a href="index.html">Explore Resources →</a>
+</div>
+
+<div class="card">
+<h3>💼 Find Work</h3>
+<p>Explore student opportunities and gigs.</p>
+<a href="index.html">Explore Work →</a>
+</div>
+
+<div class="card">
+<h3>🧠 AI Assistant</h3>
+<p>Get help with your studies.</p>
+<a href="index.html">Explore Tools →</a>
+</div>
+
+<div class="card">
+<h3>👤 My Profile</h3>
+<p id="studentEmail"></p>
+</div>
+</div>
+</main>
+
+<script type="module">
+import {auth,logoutUser} from "./js/auth.js";
+import {
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+onAuthStateChanged(auth,user=>{
+if(!user){
+window.location.href="login.html";
+return;
+}
+document.getElementById("studentName").textContent=
+user.displayName || "Student";
+document.getElementById("studentEmail").textContent=
+user.email || "Email not available";
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+await logoutUser();
+window.location.href="login.html";
+});
+</script>
+</body>
+</html>
