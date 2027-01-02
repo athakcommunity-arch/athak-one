@@ -6,80 +6,204 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register | ATHAK ONE</title>
 <link rel="stylesheet" href="css/style.css">
+
 <style>
-body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f5f0ff}
-.auth{width:100%;max-width:430px;background:white;padding:30px;border-radius:20px;box-shadow:0 10px 35px #39206a15}
-.logo{text-align:center;font-size:29px;font-weight:900;color:#6738c7}
+body{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:#f5f0ff;
+}
+.auth{
+  width:100%;
+  max-width:430px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 35px #39206a15;
+}
+.logo{
+  text-align:center;
+  font-size:29px;
+  font-weight:900;
+  color:#6738c7;
+}
 h1{text-align:center;margin:12px 0 5px}
-.sub{text-align:center;color:#777;font-size:13px;margin-bottom:20px}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#6738c7;color:white;font-weight:bold;margin-top:20px}
-.message{text-align:center;color:#c0392b;font-size:13px}
-.foot{text-align:center;font-size:13px;margin-top:20px}
+.sub{
+  text-align:center;
+  color:#777;
+  font-size:13px;
+  margin-bottom:20px;
+}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:13px 0 7px;
+}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  box-sizing:border-box;
+}
+button{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:#6738c7;
+  color:white;
+  font-weight:bold;
+  margin-top:20px;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+.message{
+  text-align:center;
+  color:#c0392b;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.foot{
+  text-align:center;
+  font-size:13px;
+  margin-top:20px;
+}
 a{color:#6738c7}
 </style>
 </head>
+
 <body>
 <div class="auth">
+
 <div class="logo">ATHAK ONE</div>
+
 <h1>Create Account</h1>
 <p class="sub">Start your Study • Skill • Earn journey</p>
 
 <form id="registerForm">
+
 <label>Full Name</label>
-<input id="name" type="text" required maxlength="80" placeholder="Your full name">
+<input
+ id="name"
+ type="text"
+ required
+ maxlength="80"
+ autocomplete="name"
+ placeholder="Your full name"
+>
 
 <label>Email Address</label>
-<input id="email" type="email" required placeholder="Your email">
+<input
+ id="email"
+ type="email"
+ required
+ autocomplete="email"
+ placeholder="Your email"
+>
 
 <label>Password</label>
-<input id="password" type="password" required minlength="6" placeholder="Minimum 6 characters">
+<input
+ id="password"
+ type="password"
+ required
+ minlength="6"
+ autocomplete="new-password"
+ placeholder="Minimum 6 characters"
+>
 
 <label>Confirm Password</label>
-<input id="confirm" type="password" required minlength="6" placeholder="Confirm password">
+<input
+ id="confirm"
+ type="password"
+ required
+ minlength="6"
+ autocomplete="new-password"
+ placeholder="Confirm password"
+>
 
-<button id="registerBtn">Create Account</button>
+<button id="registerBtn" type="submit">
+Create Account
+</button>
+
 </form>
 
-<p class="message" id="message"></p>
-<p class="foot">Already registered? <a href="login.html">Login</a></p>
-<p class="foot"><a href="index.html">Back to Home</a></p>
+<p class="message" id="message" role="alert"></p>
+
+<p class="foot">
+Already registered? <a href="login.html">Login</a>
+</p>
+
+<p class="foot">
+<a href="index.html">Back to Home</a>
+</p>
+
 </div>
 
 <script type="module">
-import {registerUser} from "./js/auth.js";
+import { registerUser } from "./js/auth.js";
 
-const form=document.getElementById("registerForm");
-const message=document.getElementById("message");
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const btn = document.getElementById("registerBtn");
 
-form.addEventListener("submit",async e=>{
-e.preventDefault();
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-const name=document.getElementById("name").value.trim();
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const confirm=document.getElementById("confirm").value;
-const btn=document.getElementById("registerBtn");
+  message.textContent = "";
 
-if(password!==confirm){
-message.textContent="Passwords do not match.";
-return;
-}
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
 
-btn.disabled=true;
-btn.textContent="Creating account...";
+  if (name.length < 2) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
 
-try{
-await registerUser(name,email,password);
-window.location.href="dashboard.html";
-}catch(error){
-message.textContent="Registration failed: "+error.message;
-}finally{
-btn.disabled=false;
-btn.textContent="Create Account";
-}
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Creating account...";
+
+  try {
+    await registerUser(name, email, password);
+
+    message.style.color = "#18864b";
+    message.textContent = "Account created successfully!";
+
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    message.style.color = "#c0392b";
+
+    if (error.code === "auth/email-already-in-use") {
+      message.textContent = "This email is already registered. Please login.";
+    } else if (error.code === "auth/weak-password") {
+      message.textContent = "Please choose a stronger password.";
+    } else if (error.code === "auth/invalid-email") {
+      message.textContent = "Please enter a valid email address.";
+    } else {
+      message.textContent = "Registration failed: " + error.message;
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Create Account";
+  }
 });
 </script>
+
 </body>
 </html>
