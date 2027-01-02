@@ -1,3 +1,4 @@
+
 import { db } from "./firebase.js";
 
 import {
@@ -7,9 +8,8 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-// Create or update student profile
 export async function createStudentProfile(user, extraData = {}) {
-  if (!user || !user.uid) {
+  if (!user?.uid) {
     throw new Error("Student login required.");
   }
 
@@ -32,28 +32,40 @@ export async function createStudentProfile(user, extraData = {}) {
   }
 
   await setDoc(studentRef, profileData, { merge: true });
-
   return profileData;
 }
 
-// Get student profile
 export async function getStudentProfile(uid) {
+  if (!uid) throw new Error("Student ID missing.");
+
   const studentRef = doc(db, "students", uid);
   const studentSnap = await getDoc(studentRef);
 
-  if (studentSnap.exists()) {
-    return studentSnap.data();
-  }
-
-  return null;
+  return studentSnap.exists() ? studentSnap.data() : null;
 }
 
-// Update student profile
 export async function updateStudentProfile(uid, data) {
-  const studentRef = doc(db, "students", uid);
+  if (!uid) throw new Error("Student ID missing.");
 
-  await setDoc(studentRef, {
-    ...data,
-    updatedAt: serverTimestamp()
-  }, { merge: true });
+  const allowedData = {
+    name: String(data.name || "").trim(),
+    phone: String(data.phone || "").trim(),
+    course: String(data.course || "").trim(),
+    preferredLanguage: String(data.preferredLanguage || "Marathi")
+  };
+
+  if (allowedData.name.length < 2) {
+    throw new Error("Please enter your full name.");
+  }
+
+  await setDoc(
+    doc(db, "students", uid),
+    {
+      ...allowedData,
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
+  );
+
+  return allowedData;
 }
