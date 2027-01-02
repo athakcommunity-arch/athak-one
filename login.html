@@ -5,78 +5,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login | ATHAK ONE</title>
-<link rel="stylesheet" href="css/style.css">
 <style>
-body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f5f0ff}
-.auth{width:100%;max-width:420px;background:white;padding:30px;border-radius:20px;box-shadow:0 10px 35px #39206a15}
-.logo{text-align:center;font-size:30px;font-weight:900;color:#6738c7}
-h1{text-align:center;margin:12px 0 5px}
-.sub{text-align:center;color:#777;font-size:13px;margin-bottom:25px}
-label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#6738c7;color:white;font-weight:bold;margin-top:18px}
-.google{background:white;color:#222;border:1px solid #ddd;margin-top:10px}
-.message{text-align:center;color:#c0392b;font-size:13px}
-a{color:#6738c7}
-.foot{text-align:center;font-size:13px;margin-top:20px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#f5f0ff,#ebe3ff);font-family:Arial,sans-serif;color:#241b35}
+.auth{width:100%;max-width:430px;background:#fff;padding:32px 26px;border-radius:22px;box-shadow:0 15px 45px #39206a18}
+.login-brand{text-align:center;white-space:nowrap;font-size:clamp(25px,7vw,34px);font-weight:900;letter-spacing:1px;color:#6738c7;margin-bottom:22px}
+h1{text-align:center;font-size:27px;margin:0 0 7px}
+.sub{text-align:center;color:#777;font-size:14px;margin:0 0 25px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}
+input{width:100%;padding:14px;border:1px solid #ded8e9;border-radius:10px;font-size:15px;outline:none}
+input:focus{border-color:#6738c7;box-shadow:0 0 0 3px #6738c71a}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#6738c7;color:white;font-size:15px;font-weight:700;margin-top:18px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.google{background:#fff;color:#292333;border:1px solid #ded8e9;margin-top:11px}
+.message{text-align:center;color:#c0392b;font-size:13px;overflow-wrap:anywhere;min-height:18px;margin:14px 0}
+.foot{text-align:center;font-size:13px;margin-top:18px;color:#666}
+a{color:#6738c7;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="auth">
-<div class="login-brand">ATHAK ONE</div>
-<h1>Welcome Back!</h1>
-<p class="sub">Login to your student account</p>
+<main class="auth">
+  <div class="login-brand">ATHAK ONE</div>
+  <h1>Welcome Back!</h1>
+  <p class="sub">Login to your student account</p>
 
-<form id="loginForm">
-<label>Email Address</label>
-<input id="email" type="email" required placeholder="Enter email">
+  <form id="loginForm">
+    <label for="email">Email Address</label>
+    <input id="email" type="email" required autocomplete="email" placeholder="Enter your email">
 
-<label>Password</label>
-<input id="password" type="password" required minlength="6" placeholder="Enter password">
+    <label for="password">Password</label>
+    <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Enter password">
 
-<button id="loginBtn">Login</button>
-</form>
+    <button id="loginBtn" type="submit">Login</button>
+  </form>
 
-<button class="google" id="googleBtn">Continue with Google</button>
-<p class="message" id="message"></p>
+  <button class="google" id="googleBtn" type="button">Continue with Google</button>
+  <p class="message" id="message" role="alert"></p>
 
-<p class="foot">Don't have an account? <a href="register.html">Register Now</a></p>
-<p class="foot"><a href="index.html">Back to Home</a></p>
-</div>
+  <p class="foot">Don't have an account? <a href="register.html">Register Now</a></p>
+  <p class="foot"><a href="index.html">Back to Home</a></p>
+</main>
 
 <script type="module">
-import {loginUser,loginWithGoogle} from "./js/auth.js";
+import { loginUser, loginWithGoogle } from "./js/auth.js";
 
-const message=document.getElementById("message");
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+const googleBtn = document.getElementById("googleBtn");
 
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const btn=document.getElementById("loginBtn");
-btn.disabled=true;
-btn.textContent="Please wait...";
-message.textContent="";
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message.textContent = "";
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Please wait...";
 
-try{
-await loginUser(
-document.getElementById("email").value.trim(),
-document.getElementById("password").value
-);
-window.location.href="dashboard.html";
-}catch(error){
-message.textContent="Login failed: "+error.message;
-}finally{
-btn.disabled=false;
-btn.textContent="Login";
-}
+  try {
+    await loginUser(
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.code === "auth/invalid-credential"
+      ? "Email or password is incorrect."
+      : error.message || "Login failed. Please try again.";
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Login";
+  }
 });
 
-document.getElementById("googleBtn").addEventListener("click",async()=>{
-try{
-await loginWithGoogle();
-window.location.href="dashboard.html";
-}catch(error){
-message.textContent="Google login failed: "+error.message;
-}
+googleBtn.addEventListener("click", async () => {
+  message.textContent = "";
+  googleBtn.disabled = true;
+  googleBtn.textContent = "Connecting to Google...";
+
+  try {
+    await loginWithGoogle();
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.message || "Google login failed.";
+    googleBtn.disabled = false;
+    googleBtn.textContent = "Continue with Google";
+  }
 });
 </script>
 </body>
